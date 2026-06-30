@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookz You Need - Your Neighborhood Bookstore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- DESIGN SYSTEM & VARIABLES --- */
+        :root {
+            --primary-brown: #5c3a21;
+            --dark-brown: #3e2723;
+            --light-blue: #e3f2fd;
+            --accent-blue: #0288d1;
+            --bg-black: #121212;
+            --card-black: #1a1a1a;
+            --text-light: #f5f5f5;
+            --text-dark: #333333;
+            --script-font: 'Alex Brush', 'Brush Script MT', cursive;
+            --body-font: 'Poppins', sans-serif;
+        }
+
+        /* --- GLOBAL RESETS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--body-font);
+            background-color: var(--bg-black);
+            color: var(--text-light);
+            line-height: 1.6;
+            padding-bottom: 60px; /* Space for sticky mobile CTA bar */
+        }
+
+        h1, h2, h3 {
+            font-weight: 600;
+        }
+
+        .script-heading {
+            font-family: var(--script-font);
+            font-size: 3rem;
+            color: var(--light-blue);
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            text-align: center;
+            padding: 40px 20px 20px;
+            font-size: 2.2rem;
+            font-family: var(--script-font);
+            color: var(--light-blue);
+            background: linear-gradient(180deg, var(--bg-black), var(--dark-brown));
+        }
+
+        /* --- HERO SECTION --- */
+        header {
+            background: linear-gradient(rgba(18, 18, 18, 0.8), rgba(62, 39, 35, 0.9)), url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&q=80&w=1000') no-repeat center center/cover;
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--primary-brown);
+        }
+
+        .logo {
+            font-family: var(--script-font);
+            font-size: 3.5rem;
+            color: var(--light-blue);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            color: var(--light-blue);
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        /* --- QUICK ACTION CTA BUTTONS --- */
+        .cta-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 20px;
+            background-color: var(--card-black);
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: transform 0.2s;
+            color: #fff;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-whatsapp { background-color: #25D366; }
+        .btn-gmail { background-color: #DB4437; }
+        .btn-phone { background-color: var(--accent-blue); }
+
+        /* --- OFFERS SECTION (FESTIVE & DAILY) --- */
+        .offers-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            padding: 20px;
+        }
+
+        .offer-card {
+            background: var(--primary-brown);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid var(--light-blue);
+        }
+
+        .offer-card.daily {
+            background: var(--card-black);
+            border-left: 5px solid var(--accent-blue);
+        }
+
+        .offer-badge {
+            display: inline-block;
+            background: var(--light-blue);
+            color: var(--dark-brown);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        /* --- BOOK & ACCESSORY SECTIONS --- */
+        .books-container {
+            padding: 20px;
+        }
+
+        .category-block {
+            margin-bottom: 30px;
+        }
+
+        .category-title {
+            font-size: 1.4rem;
+            color: var(--light-blue);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--primary-brown);
+            padding-bottom: 5px;
+        }
+
+        .horizontal-scroll {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            padding-bottom: 10px;
+            scroll-snap-type: x mandatory;
+        }
+
+        .horizontal-scroll::-webkit-scrollbar {
+            height: 5px;
+        }
+        .horizontal-scroll::-webkit-scrollbar-thumb {
+            background: var(--primary-brown);
+            border-radius: 10px;
+        }
+
+        .book-card {
+            flex: 0 0 160px;
+            background-color: var(--card-black);
+            border-radius: 10px;
+            padding: 10px;
+            scroll-snap-align: start;
+            text-align: center;
+        }
+
+        .book-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 5px;
+            background-color: #333;
+        }
+
+        .book-title {
+            font-size: 0.9rem;
+            margin-top: 8px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* --- HIGHLIGHTS MENU --- */
+        .highlights-list {
+            padding: 20px;
+            background: var(--card-black);
+        }
+
+        .highlight-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px dashed #333;
+        }
+
+        /* --- PHOTO GALLERY --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            padding: 20px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* --- CUSTOMER REVIEWS --- */
+        .reviews-container {
+            padding: 20px;
+            background: var(--dark-brown);
+        }
+
+        .review-card {
+            background: var(--bg-black);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .review-author {
+            font-weight: bold;
+            color: var(--light-blue);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .audience-tag {
+            font-size: 0.75rem;
+            background: var(--primary-brown);
+            padding: 2px 6px;
+            border-radius: 5px;
+            margin-left: 5px;
+        }
+
+        /* --- CONTACT & MAP --- */
+        .contact-section {
+            padding: 20px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--primary-brown);
+            background: var(--card-black);
+            color: white;
+            font-family: var(--body-font);
+        }
+
+        form button {
+            background: var(--light-blue);
+            color: var(--dark-brown);
+            border: none;
+            padding: 12px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid var(--primary-brown);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* --- STICKY BOTTOM NAVIGATION FOR MOBILE CTA --- */
+        .sticky-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(18, 18, 18, 0.95);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px;
+            border-top: 2px solid var(--primary-brown);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        .sticky-btn {
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: bold;
+            padding: 8px;
+            margin: 0 5px;
+            border-radius: 5px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Bookz You Need</div>
+        <div class="tagline">Right next to the park — your cozy literary escape</div>
+    </header>
+
+    <div class="cta-container">
+        <a href="https://wa.me/1234567890?text=Hi!%20I%20want%20to%20order%20a%20book." class="btn btn-whatsapp">
+            <i>💬</i> Order via WhatsApp
+        </a>
+        <a href="mailto:orders@bookzyouneed.com" class="btn btn-gmail">
+            <i>✉️</i> Email Us Orders
+        </a>
+        <a href="tel:+1234567890" class="btn btn-phone">
+            <i>📞</i> Call Store Directly
+        </a>
+    </div>
+
+    <h2 class="section-title">Special Offers</h2>
+    <div class="offers-grid">
+        <div class="offer-card">
+            <span class="offer-badge">Festive Offer 🎉</span>
+            <h3>Holiday Reading Bash</h3>
+            <p>Buy any 2 Novels, get a classic comic 50% off! Perfect for cozy park evenings.</p>
+        </div>
+        <div class="offer-card daily">
+            <span class="offer-badge">Daily Deal ☀️</span>
+            <h3>Senior & Student Hour</h3>
+            <p>Every day between 2 PM - 4 PM: Get 10% off any book upon showing ID!</p>
+        </div>
+    </div>
+
+    <h2 class="section-title">Store Highlights</h2>
+    <div class="highlights-list">
+        <div class="highlight-item">
+            <span>✨ Parkside Reading Lounge Access</span>
+            <strong style="color: var(--light-blue);">Free</strong>
+        </div>
+        <div class="highlight-item">
+            <span>☕ Hot Fresh Coffee / Tea brewed daily</span>
+            <span>$2.50</span>
+        </div>
+        <div class="highlight-item">
+            <span>🎁 Custom Book Gift Wrapping</span>
+            <strong style="color: var(--light-blue);">Complimentary</strong>
+        </div>
+    </div>
+
+    <h2 class="section-title">Explore Our Shelves</h2>
+    <div class="books-container">
+        
+        <div class="category-block">
+            <h3 class="category-title">Trending Novels <small style="font-size:0.8rem; color:#aaa;">(GenZ & Elders' Favorites)</small></h3>
+            <div class="horizontal-scroll">
+                <div class="book-card">
+                    <img class="book-img" src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&q=80&w=300" alt="Novel 1">
+                    <div class="book-title">The Midnight Library</div>
+                </div>
+                <div class="book-card">
+                    <img class="book-img" src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&q=80&w=300" alt="Novel 2">
+                    <div class="book-title">A Brief History of Time</div>
+                </div>
+                <div class="book-card">
+                    <img class="book-img" src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=80&w=300" alt="Novel 3">
+                    <div class="book-title">Where the Crawdads Sing</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-block">
+            <h3 class="category-title">Story Books & Comics <small style="font-size:0.8rem; color:#aaa;">(Kids & Teens choice)</small></h3>
+            <div class="horizontal-scroll">
+                <div class="book-card">
+                    <img class="book-img" src="https://images.unsplash.com/photo-1608889174637-3c99800e1791?auto=format&fit=crop&q=80&w=300" alt="Comic 1">
+                    <div class="book-title">Tales of the Cosmos</div>
+                </div>
+                <div class="book-card">
+                    <img class="book-img" src="https://images.unsplash.com/photo-1592496431122-2349e0fbc666?auto=format&fit=crop&q=80&w=300" alt="Comic 2">
+                    <div class="book-title">The Adventure Begins</div>
+                </div>
+                <div class="book-card">
+                    <img class="book-img" src="https://images.unsplash.com/photo-1474932430478-367dbb6832c1?auto=format&fit=crop&q=80&w=300" alt="Story Book">
+                    <div class="book-title">Secret Forest Myths</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-block">
+            <h3 class="category-title">Stationery & Accessories</h3>
+            <div class="horizontal-scroll">
+                <div class="book-card">
+                    <img class="book-img" src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&q=80&w=300" alt="Stationery 1">
+                    <div class="book-title">Leather Journals</div>
+                </div>
+                <div class="book-card">
+                    <img class="book-img" src="https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&q=80&w=300" alt="Stationery 2">
+                    <div class="book-title">Artistic Bookmarks</div>
+                </div>
+                <div class="book-card">
+                    <img class="book-img" src="https://images.unsplash.com/photo-1569003339405-ea396a5a8a90?auto=format&fit=crop&q=80&w=300" alt="Stationery 3">
+                    <div class="book-title">Calligraphy Sets</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <h2 class="section-title">Our Store Gallery</h2>
+    <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&q=80&w=400" alt="Cozy corners">
+        <img src="https://images.unsplash.com/photo-1568667256549-094345857637?auto=format&fit=crop&q=80&w=400" alt="Shelves stacks">
+        <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&q=80&w=400" alt="Park view">
+        <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&q=80&w=400" alt="Reading desk">
+    </div>
+
+    <h2 class="section-title">What Our Readers Say</h2>
+    <div class="reviews-container">
+        <div class="review-card">
+            <p>"The best place to pick up a thriller and sit right across in the park to read. My absolute weekend routine!"</p>
+            <div class="review-author">Aarav M. <span class="audience-tag">GenZ</span></div>
+        </div>
+        <div class="review-card">
+            <p>"Extremely polite staff. They helped me find large-print history novels easily, and the atmosphere reminds me of old times."</p>
+            <div class="review-author">Mrs. Shanthi Kumar <span class="audience-tag">Senior Citizen</span></div>
+        </div>
+        <div class="review-card">
+            <p>"I love the bright comic book corner! They have all the latest superhero editions."</p>
+            <div class="review-author">Ketan (9 years) <span class="audience-tag">Kid</span></div>
+        </div>
+    </div>
+
+    <h2 class="section-title">Find Us / Get In Touch</h2>
+    <div class="contact-section">
+        <form id="contactForm" onsubmit="alert('Thank you for reaching out to Bookz You Need!'); return false;">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email Address" required>
+            <textarea rows="4" placeholder="What book are you looking for?" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+
+        <h3 style="margin-bottom: 10px; font-size: 1.1rem;">📍 Locate us right beside Central Park Avenue</h3>
+        <div class="map-container">
+            <iframe src="https://maps.google.com/maps?q=park&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+        </div>
+    </div>
+
+    <div class="sticky-cta">
+        <a href="https://wa.me/1234567890" class="sticky-btn" style="background: #25D366;">
+            <span>WhatsApp</span>
+        </a>
+        <a href="tel:+1234567890" class="sticky-btn" style="background: var(--accent-blue);">
+            <span>Call Us</span>
+        </a>
+        <a href="mailto:orders@bookzyouneed.com" class="sticky-btn" style="background: #DB4437;">
+            <span>Email</span>
+        </a>
+    </div>
+
+</body>
+</html>
